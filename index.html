@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">T</span><span>Team<span class="brand-light">Pulse</span></span></div>
+      <span class="live"><span></span> LIVE TEAM STATUS</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">TEAM WORKSPACE / OVERVIEW</p>
+      <h1>Team Availability</h1>
+      <p class="subtitle">See who's around and ready to collaborate.</p>
+    </section>
+
+    <section class="stats" aria-label="Team statistics">
+      <article class="stat-card"><span class="stat-label">TOTAL MEMBERS</span><strong id="totalCount">0</strong><small>People in your team</small></article>
+      <article class="stat-card"><span class="stat-label">AVAILABLE NOW</span><strong class="green-text" id="availableCount">0</strong><small>Ready to collaborate</small></article>
+      <article class="stat-card"><span class="stat-label">UNAVAILABLE</span><strong class="muted-text" id="unavailableCount">0</strong><small>Currently away</small></article>
+      <article class="stat-card progress-card"><span class="stat-label">TEAM AVAILABILITY</span><strong id="availabilityRate">0%</strong><div class="progress"><span id="progressFill"></span></div><small>Availability rate</small></article>
+    </section>
+
+    <section class="team-section">
+      <div class="section-heading">
+        <div><h2>Team members</h2><p>Manage your team's current availability</p></div>
+        <span class="member-count" id="memberCount">0 MEMBERS</span>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search team members..." aria-label="Search team members">
+        <select id="filterSelect" aria-label="Filter members">
+          <option value="all">All members</option>
+          <option value="available">Available</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+      </div>
+      <div id="userList" class="user-list"><div class="loading">Loading team members...</div></div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <footer>TeamPulse <span>·</span> Availability made simple</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
